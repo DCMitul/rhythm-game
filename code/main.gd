@@ -139,21 +139,15 @@ func hit_note(lane: int, side: int):
 	if closest_note != null:
 		active_notes[closest_note].queue_free()
 		active_notes.remove_at(closest_note)
-		var score: float = 11 - (closest_difference * 100)
-		SCORE += int(score)
-		$NotifSpawner.spawn_notif(lane, side, int(score))
-		if online:
-			Net.notes(lane, true, SCORE)
-	else:
-		if online:
-			Net.notes(lane, false, SCORE)
 
-	var verdict := judge(closest_difference)
-	var pts := int(BPOINTS[verdict] * (1.0 + combo / 25.0))
-	SCORE += pts
-	combo += 1
-	max_combo = maxi(max_combo, combo)
-	$NotifSpawner.spawn_notif(lane, side, points)
+		var verdict := judge(closest_difference)
+		var pts := int(BPOINTS[verdict] * (1.0 + combo / 25.0))
+		SCORE += pts
+		combo += 1
+		max_combo = maxi(max_combo, combo)
+		judgements[verdict] += 1
+		$NotifSpawner.spawn_notif(lane, side, pts)
+
 
 # p2p updates
 func _on_peer_note(_pid, _inst, lane, hit, score):
@@ -178,7 +172,7 @@ func _on_peer_note(_pid, _inst, lane, hit, score):
 
 
 func _process(_delta: float) -> void:
-	var txt = "SCORE: " + str(SCORE) | "COMBO:" int(combo)
+	var txt = "SCORE: " + str(SCORE) | "COMBO:" str(combo)
 	if online:
 		txt += "  |  OPP: " + str(opp_score)
 	$CanvasLayer/SCORE.text = txt
@@ -193,6 +187,8 @@ func _process(_delta: float) -> void:
 				Net.notes(note.lane, false, SCORE)
 			active_notes.remove_at(i)
 			note.queue_free()
+			combo = 0
+			misses += 1
 
 	for i in range(ghost_notes.size() - 1, -1, -1):
 		var g = ghost_notes[i]
@@ -200,9 +196,8 @@ func _process(_delta: float) -> void:
 		if t > g.hit_time + 1.0:
 			ghost_notes.remove_at(i)
 			g.queue_free()
-	
-	combo = 0
-	misses += 1
+
+
 
 # pls dont change this if you dont know what ur doing or else you'll be stuck in limbo
 	if not finished and started:
@@ -223,6 +218,7 @@ func ranked() -> String:
 	var b: int = judgements["baller"]
 	var n: int = judgements["nice"]
 	var o: int = judgements["ok"]
+	var ratio := (b * 300 + n * 100 + o * 50) / (total * 300)
 	var total := b + n + o + misses
 	if total == 0:
 		return "-"
