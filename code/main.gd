@@ -29,7 +29,7 @@ var my_notes := 0
 var misses := 0
 var combo := 0
 var max_combo := 0
-var judgements := { "baller": 0, "nice": 0, "ok": 0 }
+var judgements := { "SICK!": 0, "baller": 0, "nice": 0, "ok": 0 }
 
 # actually makes the notes (also, p.s: each entry should be [time (ms), lane, 0 (the zero only for now, it represents hold notes and im too lazy to make them right now)])
 func spawn_chart(paths, side: int, into: Array) -> void:
@@ -222,7 +222,7 @@ func ranked() -> String:
 	var o: int = judgements["ok"]
 	var s: int = judgements["SICK!"]
 	var total := s + n + o + misses
-	var ratio := (s * 500.0 + b * 300.0 + n * 100.0 + o * 50.0) / (total * 400.0)
+	var ratio := (s * 500.0 + b * 300.0 + n * 100.0 + o * 50.0) / (total * 500.0)
 	if total == 0:
 		return "-"
 	elif ratio == 1.0:
