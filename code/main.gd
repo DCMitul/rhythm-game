@@ -13,7 +13,7 @@ const INST_KEYS := {
 	"bass": ["bass"],
 	"synth": ["synth", "melody"],
 }
-const BPOINTS := { "baller": 300, "nice": 100, "ok": 50 }
+const BPOINTS := { "SICK!": 500, "baller": 300, "nice": 100, "ok": 50 }
 
 var active_notes = [] # u hit these
 var ghost_notes = [] # you DONT hit these (just for show. for now, that is)
@@ -172,7 +172,7 @@ func _on_peer_note(_pid, _inst, lane, hit, score):
 
 
 func _process(_delta: float) -> void:
-	var txt = "SCORE: " + str(SCORE) | "COMBO:" str(combo)
+	var txt = "SCORE: " + str(SCORE) + " | COMBO: " + str(combo)
 	if online:
 		txt += "  |  OPP: " + str(opp_score)
 	$CanvasLayer/SCORE.text = txt
@@ -207,7 +207,9 @@ func _process(_delta: float) -> void:
 
 # judgement here -> smaller diff = better. change the numbers if you wanna make stuff easier/harder
 func judge(difference: float) -> String:
-	if difference <= 0.03:
+	if difference <= 0.01:
+		return "SICK!"
+	elif difference <= 0.03:
 		return "baller"
 	elif difference <= 0.06:
 		return "nice"
@@ -218,8 +220,9 @@ func ranked() -> String:
 	var b: int = judgements["baller"]
 	var n: int = judgements["nice"]
 	var o: int = judgements["ok"]
-	var ratio := (b * 300 + n * 100 + o * 50) / (total * 300)
-	var total := b + n + o + misses
+	var s: int = judgements["SICK!"]
+	var total := s + n + o + misses
+	var ratio := (s * 500.0 + b * 300.0 + n * 100.0 + o * 50.0) / (total * 400.0)
 	if total == 0:
 		return "-"
 	elif ratio == 1.0:
