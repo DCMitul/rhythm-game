@@ -225,8 +225,10 @@ func ranked() -> String:
 	var ratio := (s * 500.0 + b * 300.0 + n * 100.0 + o * 50.0) / (total * 300.0)
 	if total == 0:
 		return "-"
-	elif ratio > 1.0:
+	elif ratio > 1.0 and misses == 0:
 		return "EX"
+	elif ratio > 1.0:
+		return "E"
 	elif ratio == 1.0:
 		return "SSS"
 	elif ratio >= 0.9:
