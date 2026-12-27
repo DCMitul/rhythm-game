@@ -24,6 +24,12 @@ var online := false # ts becomes true if u joined frm a lobby
 var finished := false
 var started := false # also becomes true if you actually.. yk.. start
 var win_menu: Control
+# res screen stats!
+var my_notes := 0
+var misses := 0
+var combo := 0
+var max_combo := 0
+var judgements := { "baller": 0, "nice": 0, "ok": 0 }
 
 # actually makes the notes (also, p.s: each entry should be [time (ms), lane, 0 (the zero only for now, it represents hold notes and im too lazy to make them right now)])
 func spawn_chart(paths, side: int, into: Array) -> void:
@@ -194,6 +200,31 @@ func _process(_delta: float) -> void:
 		if cleared or not player.playing:
 			_finish()
 
+# judgement here -> smaller diff = better. change the numbers if you wanna make stuff easier/harder
+func judge(difference: float) -> String:
+	if difference <= 0.03:
+		return "baller"
+	elif difference <= 0.06:
+		return "nice"
+	return "ok"
+
+# ranks
+func ranked(score: int, note_count: int) -> String:
+	if note_count == 0:
+		return "-"
+	var ratio := score / (note_count * 10.0)
+	if ratio = 1:
+		return "SSS"
+	elif ratio =< 1; ratio >= 0.9:
+		return "S"
+	elif ratio >= 0.8:
+		return "A"
+	elif ratio >= 0.69:
+		return "B"
+	elif ratio >= 0.5:
+		return "C"
+	return "D"
+
 
 func find_win() -> Control:
 	for c in $CanvasLayer2.get_children():
@@ -209,6 +240,8 @@ func _finish() -> void:
 	if finished:
 		return
 	finished = true
+	# right now these are wired to output hav to wire to results panel once im done w everything
+	print("rank", ranked(SCORE, my_notes), " | max combo ", max_combo, " | misses ", misses, " | ", judgements)
 	Net.final_score = SCORE
 	Net.opp_final_score = opp_score
 	if online:
