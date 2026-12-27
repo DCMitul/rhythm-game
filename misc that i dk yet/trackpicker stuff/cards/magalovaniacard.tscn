@@ -19,6 +19,7 @@ layout_mode = 3
 anchors_preset = 0
 size_flags_vertical = 4
 script = ExtResource("1_a2cnl")
+scene = "res://levels/megalovania.tscn"
 
 [node name="design" parent="." unique_id=8691524 instance=ExtResource("2_j0fv0")]
 layout_mode = 0
