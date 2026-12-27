@@ -13,7 +13,7 @@ const INST_KEYS := {
 	"bass": ["bass"],
 	"synth": ["synth", "melody"],
 }
-
+const BPOINTS := { "baller": 300, "nice": 100, "ok": 50 }
 
 var active_notes = [] # u hit these
 var ghost_notes = [] # you DONT hit these (just for show. for now, that is)
@@ -148,6 +148,13 @@ func hit_note(lane: int, side: int):
 		if online:
 			Net.notes(lane, false, SCORE)
 
+	var verdict := judge(closest_difference)
+	var pts := int(BPOINTS[verdict] * (1.0 + combo / 25.0))
+	SCORE += pts
+	combo += 1
+	max_combo = maxi(max_combo, combo)
+	$NotifSpawner.spawn_notif(lane, side, points)
+
 # p2p updates
 func _on_peer_note(_pid, _inst, lane, hit, score):
 	opp_score = score
@@ -171,7 +178,7 @@ func _on_peer_note(_pid, _inst, lane, hit, score):
 
 
 func _process(_delta: float) -> void:
-	var txt = "SCORE: " + str(SCORE)
+	var txt = "SCORE: " + str(SCORE) | "COMBO:" int(combo)
 	if online:
 		txt += "  |  OPP: " + str(opp_score)
 	$CanvasLayer/SCORE.text = txt
@@ -193,6 +200,9 @@ func _process(_delta: float) -> void:
 		if t > g.hit_time + 1.0:
 			ghost_notes.remove_at(i)
 			g.queue_free()
+	
+	combo = 0
+	misses += 1
 
 # pls dont change this if you dont know what ur doing or else you'll be stuck in limbo
 	if not finished and started:
@@ -209,21 +219,26 @@ func judge(difference: float) -> String:
 	return "ok"
 
 # ranks
-func ranked(score: int, note_count: int) -> String:
-	if note_count == 0:
+func ranked() -> String:
+	var b: int = judgements["baller"]
+	var n: int = judgements["nice"]
+	var o: int = judgements["ok"]
+	var total := b + n + o + misses
+	if total == 0:
 		return "-"
-	var ratio := score / (note_count * 10.0)
-	if ratio = 1:
+	elif ratio == 1.0:
 		return "SSS"
-	elif ratio =< 1; ratio >= 0.9:
+	elif ratio >= 0.9:
 		return "S"
 	elif ratio >= 0.8:
 		return "A"
+	elif ratio == 0.69:
+		return "noice."
 	elif ratio >= 0.69:
 		return "B"
 	elif ratio >= 0.5:
-		return "C"
-	return "D"
+		return "c"
+	return "krill issue"
 
 
 func find_win() -> Control:
@@ -241,7 +256,7 @@ func _finish() -> void:
 		return
 	finished = true
 	# right now these are wired to output hav to wire to results panel once im done w everything
-	print("rank", ranked(SCORE, my_notes), " | max combo ", max_combo, " | misses ", misses, " | ", judgements)
+	print("rank", ranked(), " | max combo ", max_combo, " | misses ", misses, " | ", judgements)
 	Net.final_score = SCORE
 	Net.opp_final_score = opp_score
 	if online:
