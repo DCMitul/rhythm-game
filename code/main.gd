@@ -228,7 +228,7 @@ func ranked() -> String:
 	elif ratio > 1.0 and misses == 0:
 		return "EX"
 	elif ratio > 1.0:
-		return "E"
+		return "SP"
 	elif ratio == 1.0:
 		return "SSS"
 	elif ratio >= 0.9:
