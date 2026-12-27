@@ -33,6 +33,11 @@ func click():
 	await zoom(Vector2.ONE * lessbigness).finished
 	zoom(Vector2.ONE * bigness)
 
+# someone change the text later
+func opressed() -> void:
+	await get_tree().create_timer(0.3).timeout
+	get_tree().change_scene_to_file("res://scenes/lobby.tscn")
+
 
 func zoom(target: Vector2) -> Tween:
 	if smoothingthing:
