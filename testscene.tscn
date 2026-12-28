@@ -22,23 +22,23 @@ vertical_scroll_mode = 0
 layout_mode = 2
 script = ExtResource("1_jotil")
 
-[node name="Button" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1665555771]
+[node name="megalovania" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1665555771]
 layout_mode = 2
 text = "pretend this a song"
 
-[node name="Button2" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=930603473]
+[node name="sugarcrash" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=930603473]
 layout_mode = 2
 text = "pretend this a song"
 
-[node name="Button3" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=563768678]
+[node name="idol" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=563768678]
 layout_mode = 2
 text = "pretend this a song"
 
-[node name="Button4" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1156129047]
+[node name="buzz" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1156129047]
 layout_mode = 2
 text = "pretend this a song"
 
-[node name="Button5" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=602312768]
+[node name="rickroll" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=602312768]
 layout_mode = 2
 text = "pretend this a song"
 
