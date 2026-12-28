@@ -36,6 +36,13 @@ var outlatency = 0
 var otherpsucks = false
 var hp = 50.0
 
+# singleplayer code
+	
+# yeah uh
+#too lazy(TM)
+# i do it later 
+# ignore ts for now 
+
 # actually makes the notes (also, p.s: each entry should be [time (ms), lane, 0 (the zero only for now, it represents hold notes and im too lazy to make them right now)])
 func spawn_chart(paths, side: int, into: Array) -> void:
 	for path in paths:
