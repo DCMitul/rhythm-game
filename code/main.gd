@@ -14,6 +14,9 @@ const INST_KEYS := {
 	"synth": ["synth", "melody"],
 }
 const BPOINTS := { "SICK!": 500, "baller": 300, "nice": 100, "ok": 50 }
+const HP := 100.0
+const hvals = { "SICK!": 10.0, "baller": 5.0, "nice": 2.5, "ok": 0}
+const dmg = -5.0
 
 var active_notes = [] # u hit these
 var ghost_notes = [] # you DONT hit these (just for show. for now, that is)
@@ -24,13 +27,14 @@ var online := false # ts becomes true if u joined frm a lobby
 var finished := false
 var started := false # also becomes true if you actually.. yk.. start
 var win_menu: Control
-# res screen stats!
 var my_notes := 0
 var misses := 0
 var combo := 0
 var max_combo := 0
 var judgements := { "SICK!": 0, "baller": 0, "nice": 0, "ok": 0 }
 var outlatency = 0
+var otherpsucks = false
+var hp = 50.0
 
 # actually makes the notes (also, p.s: each entry should be [time (ms), lane, 0 (the zero only for now, it represents hold notes and im too lazy to make them right now)])
 func spawn_chart(paths, side: int, into: Array) -> void:
@@ -53,6 +57,22 @@ func spawn_chart(paths, side: int, into: Array) -> void:
 			add_child(note)
 			into.append(note)
 			total_beats += 1
+
+# health
+func counter(exh: float) -> void:
+	if otherpsucks and exh > 0.0:
+		return
+	hp = clampf(hp + exh, 0.0, HP)
+	if hp <= 0.0:
+		_on_skill_issue()
+
+func _on_skill_issue() -> void:
+	if finished:
+		return
+	finished = true
+	_finish()
+	print("bro you suck")
+
 
 # seperates charts for each instrument
 func paths_for(inst: String) -> Array:
@@ -149,12 +169,18 @@ func hit_note(lane: int, side: int):
 		max_combo = maxi(max_combo, combo)
 		judgements[verdict] += 1
 		$NotifSpawner.spawn_notif(lane, side, pts)
+		counter()
+
+		if online:
+			Net.notes(lane, true, SCORE)
 
 
 # p2p updates
 func _on_peer_note(_pid, _inst, lane, hit, score):
+	var diff := SCORE - score 
 	opp_score = score
 	if not hit:
+		$NotifSpawner.spawn_notif(lane, 1, 0)
 		return
 	var t = get_song_position()
 	var best = -1
@@ -170,7 +196,7 @@ func _on_peer_note(_pid, _inst, lane, hit, score):
 	if best != -1:
 		ghost_notes[best].queue_free()
 		ghost_notes.remove_at(best)
-	$NotifSpawner.spawn_notif(lane, 1, 10)
+	$NotifSpawner.spawn_notif(lane, 1, diff)
 
 
 func _process(_delta: float) -> void:
@@ -191,6 +217,7 @@ func _process(_delta: float) -> void:
 			note.queue_free()
 			combo = 0
 			misses += 1
+			counter()
 
 	for i in range(ghost_notes.size() - 1, -1, -1):
 		var g = ghost_notes[i]
@@ -198,8 +225,6 @@ func _process(_delta: float) -> void:
 		if t > g.hit_time + 1.0:
 			ghost_notes.remove_at(i)
 			g.queue_free()
-
-
 
 # pls dont change this if you dont know what ur doing or else you'll be stuck in limbo
 	if not finished and started:
