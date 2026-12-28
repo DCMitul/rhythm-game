@@ -177,7 +177,7 @@ func hit_note(lane: int, side: int):
 
 # p2p updates
 func _on_peer_note(_pid, _inst, lane, hit, score):
-	var diff := score - opp_score
+	var diff: int = (score - opp_score)
 	opp_score = score
 	if not hit:
 		$NotifSpawner.spawn_notif(lane, 1, 0)
