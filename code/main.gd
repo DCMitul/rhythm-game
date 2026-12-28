@@ -6,6 +6,8 @@ extends Node2D
 @export var charts_p2: Array[String]
 @export var song: AudioStream
 @export var beat_prefab: PackedScene
+@export var singleplayer := true
+@export var hidden_mod := false
 
 # what belongs to what (fyi sans song calls synth "melody" for some reason)
 const INST_KEYS := {
@@ -126,7 +128,8 @@ func _ready() -> void:
 			await get_tree().create_timer(wait).timeout
 	else: # -- this just normal local 2player
 		spawn_chart(charts_p1, 0, active_notes)
-		spawn_chart(charts_p2, 1, active_notes)
+		if not singleplayer:
+			spawn_chart(charts_p2, 1, active_notes)
 
 	win_menu = find_win()
 	win_menu.hide()
@@ -146,7 +149,7 @@ func _input(event):
 	for l in 4:
 		if event.is_action_pressed("p1_%d" % (l + 1)):
 			hit_note(l, 0)
-		if not online and event.is_action_pressed("p2_%d" % (l + 1)):
+		if not online and not singleplayer and event.is_action_pressed("p2_%d" % (l + 1)):
 			hit_note(l, 1)
 
 
@@ -218,6 +221,9 @@ func _process(_delta: float) -> void:
 	for i in range(active_notes.size() - 1, -1, -1):
 		var note = active_notes[i]
 		note.position.y = 550 - ((note.hit_time - t) * 500)
+		if hidden_mod:
+			var seconds_left: float = note.hit_time - t
+			node.modulate.a = clampf((seconds_left - 0.3) / 0.5, 0.0, 1.0)
 		if t > note.hit_time + 1.0:
 			if online:
 				Net.notes(note.lane, false, SCORE)
