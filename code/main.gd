@@ -30,6 +30,7 @@ var misses := 0
 var combo := 0
 var max_combo := 0
 var judgements := { "SICK!": 0, "baller": 0, "nice": 0, "ok": 0 }
+var outlatency = 0
 
 # actually makes the notes (also, p.s: each entry should be [time (ms), lane, 0 (the zero only for now, it represents hold notes and im too lazy to make them right now)])
 func spawn_chart(paths, side: int, into: Array) -> void:
@@ -71,11 +72,12 @@ func paths_for(inst: String) -> Array:
 
 # sync
 func get_song_position():
-	return (player.get_playback_position() + AudioServer.get_time_since_last_mix())
-
+	return (player.get_playback_position() + AudioServer.get_time_since_last_mix()) - outlatency
+	print(outlatency) ## debug 
 
 func _ready() -> void:
 	player.stream = song
+	outlatency = AudioServer.get_output_latency()
 	#every stem (vocals + uncharted instruments too) always plays in the bg
 	if song is AudioStreamSynchronized:
 		for i in song.stream_count:
