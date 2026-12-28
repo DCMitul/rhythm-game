@@ -93,6 +93,7 @@ func paths_for(inst: String) -> Array:
 # sync
 func get_song_position():
 	return (player.get_playback_position() + AudioServer.get_time_since_last_mix()) - outlatency
+	@warning_ignore("unreachable_code")
 	print(outlatency) ## debug 
 
 func _ready() -> void:
