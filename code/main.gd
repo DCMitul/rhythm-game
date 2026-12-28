@@ -16,7 +16,7 @@ const INST_KEYS := {
 const BPOINTS := { "SICK!": 500, "baller": 300, "nice": 100, "ok": 50 }
 const HP := 100.0
 const hvals = { "SICK!": 10.0, "baller": 5.0, "nice": 2.5, "ok": 0.0 }
-const dmg = -5.0
+const dmg = -2.5
 
 var active_notes = [] # u hit these
 var ghost_notes = [] # you DONT hit these (just for show. for now, that is)
@@ -34,7 +34,7 @@ var max_combo := 0
 var judgements := { "SICK!": 0, "baller": 0, "nice": 0, "ok": 0 }
 var outlatency = 0
 var otherpsucks = false
-var hp = 50.0
+var hp = HP
 
 # actually makes the notes (also, p.s: each entry should be [time (ms), lane, 0 (the zero only for now, it represents hold notes and im too lazy to make them right now)])
 func spawn_chart(paths, side: int, into: Array) -> void:
