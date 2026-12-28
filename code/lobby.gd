@@ -48,7 +48,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var in_room = Net.rcode != ""
 	if not Net.connected:
-		status.text = "connecting... (render takea  bit)"
+		status.text = "connecting... (render takes a  bit)"
 		code_label.text = ""
 		players_label.text = ""
 		retry -= delta
@@ -113,4 +113,4 @@ func _on_start(song: String, _delay: float) -> void:
 
 func _back() -> void:
 	Net.leave()
-	get_tree().change_scene_to_file("res://scenes/Trackpicker.tscn")
+	get_tree().change_scene_to_file("res://testscene.tscn")
