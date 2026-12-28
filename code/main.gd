@@ -221,7 +221,7 @@ func ranked() -> String:
 	var n: int = judgements["nice"]
 	var o: int = judgements["ok"]
 	var s: int = judgements["SICK!"]
-	var total := s + n + o + misses
+	var total := s + b + n + o + misses
 	var ratio := (s * 500.0 + b * 300.0 + n * 100.0 + o * 50.0) / (total * 300.0)
 	if total == 0:
 		return "-"
