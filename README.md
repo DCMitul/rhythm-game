@@ -2,6 +2,9 @@ rhythm game rhythm game rhythm game rhythm game
 
 a rhythm game made by DCMitul, readsack and aki for larpyaki in Godot.
 
+itch: https://definitelynotaki.itch.io/rhythm-game
+for win and linux builds check releases
+
 -- local & online 2-player multiplayer
 
 ### run instructions:
