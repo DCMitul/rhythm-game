@@ -128,8 +128,19 @@ custom_minimum_size = Vector2(381.62, 85.855)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -42.31)
-icon = ExtResource("3_hafda")
+text = "online, actually"
+icon = null
+expand_icon = true
+
+[node name="newtrackpicker" parent="PanelContainer2/VBoxContainer" unique_id=2106952704 instance=ExtResource("1_ig5kc")]
+custom_minimum_size = Vector2(381.62, 85.855)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -42.31)
+text = "new scenepicker, actually"
+icon = null
 expand_icon = true
 
 [connection signal="pressed" from="PanelContainer2/VBoxContainer/PlayButton4" to="." method="playpressed"]
 [connection signal="pressed" from="PanelContainer2/VBoxContainer/online" to="PanelContainer2/VBoxContainer/online" method="opressed"]
+[connection signal="pressed" from="PanelContainer2/VBoxContainer/newtrackpicker" to="PanelContainer2/VBoxContainer/newtrackpicker" method="opressedtwo"]

@@ -35,9 +35,16 @@ func click():
 
 # someone change the text later
 func opressed() -> void:
+	disabled = true
 	await get_tree().create_timer(0.3).timeout
-	get_tree().change_scene_to_file("res://scenes/lobby.tscn")
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://scenes/lobby.tscn")
 
+func opressedtwo() -> void:
+	disabled = true
+	await get_tree().create_timer(0.3).timeout
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://testscene.tscn")
 
 func zoom(target: Vector2) -> Tween:
 	if smoothingthing:
