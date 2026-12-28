@@ -15,7 +15,7 @@ const INST_KEYS := {
 }
 const BPOINTS := { "SICK!": 500, "baller": 300, "nice": 100, "ok": 50 }
 const HP := 100.0
-const hvals = { "SICK!": 10.0, "baller": 5.0, "nice": 2.5, "ok": 0}
+const hvals = { "SICK!": 10.0, "baller": 5.0, "nice": 2.5, "ok": 0.0 }
 const dmg = -5.0
 
 var active_notes = [] # u hit these
@@ -69,9 +69,9 @@ func counter(exh: float) -> void:
 func _on_skill_issue() -> void:
 	if finished:
 		return
-	finished = true
-	_finish()
+	player.stop()
 	print("bro you suck")
+	_finish()
 
 
 # seperates charts for each instrument
@@ -169,7 +169,7 @@ func hit_note(lane: int, side: int):
 		max_combo = maxi(max_combo, combo)
 		judgements[verdict] += 1
 		$NotifSpawner.spawn_notif(lane, side, pts)
-		counter()
+		counter(hvals[verdict])
 
 		if online:
 			Net.notes(lane, true, SCORE)
@@ -177,7 +177,7 @@ func hit_note(lane: int, side: int):
 
 # p2p updates
 func _on_peer_note(_pid, _inst, lane, hit, score):
-	var diff := SCORE - score 
+	var diff := score - opp_score
 	opp_score = score
 	if not hit:
 		$NotifSpawner.spawn_notif(lane, 1, 0)
@@ -200,7 +200,7 @@ func _on_peer_note(_pid, _inst, lane, hit, score):
 
 
 func _process(_delta: float) -> void:
-	var txt = "SCORE: " + str(SCORE) + " | COMBO: " + str(combo)
+	var txt = "SCORE: " + str(SCORE) + " | COMBO: " + str(combo) + " | HP: " + str(int(hp))
 	if online:
 		txt += "  |  OPP: " + str(opp_score)
 	$CanvasLayer/SCORE.text = txt
@@ -217,7 +217,7 @@ func _process(_delta: float) -> void:
 			note.queue_free()
 			combo = 0
 			misses += 1
-			counter()
+			counter(dmg)
 
 	for i in range(ghost_notes.size() - 1, -1, -1):
 		var g = ghost_notes[i]
