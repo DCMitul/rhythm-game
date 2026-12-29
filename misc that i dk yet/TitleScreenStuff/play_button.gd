@@ -1,0 +1,58 @@
+extends Button
+
+#The variables you might want to change
+var bigness: float = 1.3
+var speed: float = 0.15
+#You probably don't want to touch anything below this
+var smoothingthing: Tween
+var lessbigness = bigness - ((bigness - 1)/2)
+@onready var hoversound: AudioStreamPlayer = $HoverSound
+@onready var clicksound: AudioStreamPlayer = $ClickSound
+
+
+func _ready() -> void:
+	mouse_entered.connect(enter)
+	mouse_exited.connect(exit)
+	pressed.connect(click)
+	resized.connect(pivot)
+	pivot()
+
+func pivot():
+	pivot_offset = size / 2
+
+func enter():
+	hoversound.play()
+	zoom(Vector2.ONE * bigness)
+	
+func exit():
+	zoom(Vector2.ONE)
+	
+
+func click():
+	clicksound.play()
+	await zoom(Vector2.ONE * lessbigness).finished
+	zoom(Vector2.ONE * bigness)
+
+# someone change the text later
+func opressed() -> void:
+	disabled = true
+	await get_tree().create_timer(0.3).timeout
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://scenes/lobby.tscn")
+
+func opressedtwo() -> void:
+	disabled = true
+	await get_tree().create_timer(0.3).timeout
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://testscene.tscn")
+
+func zoom(target: Vector2) -> Tween:
+	if smoothingthing:
+		smoothingthing.kill()
+	
+	smoothingthing = create_tween()
+	smoothingthing.set_trans(smoothingthing.TRANS_SINE)
+	smoothingthing.set_ease(smoothingthing.EASE_OUT)
+	smoothingthing.tween_property(self, "scale", target, speed)
+	return smoothingthing
+	

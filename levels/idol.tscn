@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://wiao0vek1wng"]
 
-[ext_resource type="Script" uid="uid://bw05ipplwsl4v" path="res://main.gd" id="1_s1e3p"]
+[ext_resource type="Script" uid="uid://bw05ipplwsl4v" path="res://code/main.gd" id="1_s1e3p"]
 [ext_resource type="AudioStream" uid="uid://3vr6nksx0hoj" path="res://musik/idol/4_Yoasobi - Idol_(Vocals).ogg" id="2_s1e3p"]
 [ext_resource type="AudioStream" uid="uid://e2y87f288p41" path="res://musik/idol/7_4_Yoasobi - Idol_(Instrumental)_(Drums).ogg" id="3_a8e2p"]
 [ext_resource type="AudioStream" uid="uid://dbhppp3bpgrnt" path="res://musik/idol/7_4_Yoasobi - Idol_(Instrumental)_(Other).ogg" id="4_6g6b3"]
-[ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://beat.tscn" id="5_pc70q"]
-[ext_resource type="Texture2D" uid="uid://bvg3qmovfhjh0" path="res://assets/bg.png" id="6_bhns6"]
-[ext_resource type="Texture2D" uid="uid://cecnn2tedd0co" path="res://assets/bg2.png" id="7_y2y8u"]
-[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://Pixel Square Bold10.ttf" id="8_fv2c1"]
+[ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://scenes/beat.tscn" id="5_pc70q"]
+[ext_resource type="PackedScene" uid="uid://cfulebt8rhrd" path="res://scenes/lbg.tscn" id="7_6jm4c"]
+[ext_resource type="Texture2D" uid="uid://drb5yyr1bsvg1" path="res://art/bg1.jpg" id="8_euvpn"]
+[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="8_fv2c1"]
 [ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_bio7i"]
 [ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_obqej"]
 [ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="11_4idid"]
 [ext_resource type="AudioStream" uid="uid://delkta8kx8eya" path="res://musik/drums.ogg" id="12_1ehbd"]
 [ext_resource type="AudioStream" uid="uid://cmp0dgt0f7fgw" path="res://musik/melody.ogg" id="13_gy5yd"]
-[ext_resource type="Script" uid="uid://5s2jauxu2mrd" path="res://spawn_notifs.gd" id="14_1l2xs"]
-[ext_resource type="PackedScene" uid="uid://iyqbceei05xd" path="res://hit_notif_0.tscn" id="15_gcmco"]
-[ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://hit_notif_1.tscn" id="16_ax3pu"]
-[ext_resource type="PackedScene" uid="uid://bdso72lahubui" path="res://pausemenu.tscn" id="17_beeeg"]
-[ext_resource type="PackedScene" uid="uid://dsgeb7ebqneal" path="res://winmenu.tscn" id="17_euvpn"]
+[ext_resource type="Script" uid="uid://5s2jauxu2mrd" path="res://code/spawn_notifs.gd" id="14_1l2xs"]
+[ext_resource type="PackedScene" uid="uid://iyqbceei05xd" path="res://scenes/hit_notif_0.tscn" id="15_gcmco"]
+[ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://scenes/hit_notif_1.tscn" id="16_ax3pu"]
+[ext_resource type="PackedScene" uid="uid://bdso72lahubui" path="res://scenes/pausemenu.tscn" id="17_beeeg"]
+[ext_resource type="PackedScene" uid="uid://dsgeb7ebqneal" path="res://scenes/winmenu.tscn" id="17_euvpn"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ycdy4"]
 stream_count = 3
@@ -54,34 +54,6 @@ beat_prefab = ExtResource("5_pc70q")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=292762088]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=205399625]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1037.0
-offset_bottom = -518.39996
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(5, 5)
-texture = ExtResource("6_bhns6")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=856384765]
-z_index = -1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 560.00006
-offset_right = -473.59998
-offset_bottom = -518.39996
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(5, 5)
-texture = ExtResource("7_y2y8u")
-expand_mode = 1
-stretch_mode = 1
-
 [node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
 anchors_preset = -1
 anchor_left = 0.5
@@ -96,6 +68,9 @@ label_settings = SubResource("LabelSettings_ycdy4")
 vertical_alignment = 1
 text_direction = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_6jm4c")]
+sbg = ExtResource("8_euvpn")
 
 [node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
 

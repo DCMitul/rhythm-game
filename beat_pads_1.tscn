@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ylxxblv2ma3v"]
+
+[ext_resource type="Texture2D" uid="uid://bsx256seaynwe" path="res://assets/hitmarkers/Shape 1.png" id="1_ggef7"]
+[ext_resource type="Texture2D" uid="uid://vxiw02mpoauq" path="res://assets/hitmarkers/Shape 1 copy.png" id="2_6njb6"]
+[ext_resource type="Texture2D" uid="uid://im6lphwjm8c0" path="res://assets/hitmarkers/Shape 1 copy 2.png" id="3_xwb8l"]
+[ext_resource type="Texture2D" uid="uid://0s4t51wpqdu7" path="res://assets/hitmarkers/Shape 1 copy 3.png" id="4_cuh1g"]
+
+[node name="Beat Pads 1" type="Node2D" unique_id=98436397]
+
+[node name="left" type="Sprite2D" parent="." unique_id=1408654269]
+position = Vector2(136, 550)
+texture = ExtResource("1_ggef7")
+
+[node name="down" type="Sprite2D" parent="." unique_id=840629191]
+position = Vector2(236, 550)
+texture = ExtResource("2_6njb6")
+
+[node name="up" type="Sprite2D" parent="." unique_id=1761347784]
+position = Vector2(336, 550)
+texture = ExtResource("3_xwb8l")
+
+[node name="right" type="Sprite2D" parent="." unique_id=421711946]
+position = Vector2(436, 550)
+texture = ExtResource("4_cuh1g")

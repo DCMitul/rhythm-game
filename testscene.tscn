@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://cvx8uulxln0t1"]
+
+[ext_resource type="Script" uid="uid://bjxt6c6dohqga" path="res://songpicker.gd" id="1_jotil"]
+
+[node name="Testscene" type="Node2D" unique_id=107111536]
+
+[node name="Control" type="Control" parent="." unique_id=261960874]
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control" unique_id=1970098436]
+custom_minimum_size = Vector2(1152, 160)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/ScrollContainer" unique_id=1392363091]
+layout_mode = 2
+script = ExtResource("1_jotil")
+
+[node name="megalovania" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1665555771]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="sugarcrash" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=930603473]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="idol" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=563768678]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="buzz" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1156129047]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="rickroll" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=602312768]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button6" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1277853403]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button7" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1487871633]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button8" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=447850564]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button9" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=158693098]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button10" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=284902162]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button11" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1350477761]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button12" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1797137775]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button13" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=729509167]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button14" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1889710278]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button15" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=490233345]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button16" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=736326554]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button17" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=271844250]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button18" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1301393237]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button19" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=2047958235]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button20" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=1228474217]
+layout_mode = 2
+text = "pretend this a song"
+
+[node name="Button21" type="Button" parent="Control/ScrollContainer/HBoxContainer" unique_id=532022259]
+layout_mode = 2
+text = "pretend this a song"
