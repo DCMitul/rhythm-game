@@ -41,3 +41,14 @@ Left Arrow - First Button
 Down Arrow - Second Button  
 Up Arrow - Third Button  
 Right Arrow - Fourth Button
+
+
+# Sneek Peeks
+The Main Menu
+![MainMenu](/assets/readmeassets/TITLE.png)
+
+The Song Picker
+![SongPicker](/assets/readmeassets/picker.png)
+
+A Song in play!
+![Playing](/assets/readmeassets/playing.png)
