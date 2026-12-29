@@ -102,8 +102,6 @@ func paths_for(inst: String) -> Array:
 # sync
 func get_song_position():
 	return (player.get_playback_position() + AudioServer.get_time_since_last_mix()) - outlatency
-	@warning_ignore("unreachable_code")
-	print(outlatency) ## debug 
 
 func _ready() -> void:
 	player.stream = song
@@ -144,7 +142,7 @@ func _exit_tree() -> void:
 
 
 func _input(event):
-	if finished:
+	if finished or not started:
 		return
 	for l in 4:
 		if event.is_action_pressed("p1_%d" % (l + 1)):
@@ -223,8 +221,8 @@ func _process(_delta: float) -> void:
 		note.position.y = 550 - ((note.hit_time - t) * 500)
 		if hidden_mod:
 			var seconds_left: float = note.hit_time - t
-			node.modulate.a = clampf((seconds_left - 0.3) / 0.5, 0.0, 1.0)
-		if t > note.hit_time + 1.0:
+			note.modulate.a = clampf((seconds_left - 0.3) / 0.5, 0.0, 1.0)
+		if t > note.hit_time + 0.1:
 			if online:
 				Net.notes(note.lane, false, SCORE)
 			active_notes.remove_at(i)
@@ -232,6 +230,8 @@ func _process(_delta: float) -> void:
 			combo = 0
 			misses += 1
 			counter(dmg)
+			if finished:
+				return
 
 	for i in range(ghost_notes.size() - 1, -1, -1):
 		var g = ghost_notes[i]
@@ -261,12 +261,13 @@ func ranked() -> String:
 	var b: int = judgements["baller"]
 	var n: int = judgements["nice"]
 	var o: int = judgements["ok"]
-	var s: int = judgements["SICK!"]
-	var total := s + b + n + o + misses
-	var ratio := (s * 500.0 + b * 300.0 + n * 100.0 + o * 50.0) / (total * 300.0)
+	var sick: int = judgements["SICK!"]
+	var total := sick + b + n + o + misses
 	if total == 0:
 		return "-"
-	elif ratio > 1.0 and misses == 0:
+
+	var ratio := (sick * 500.0 + b * 300.0 + n * 100.0 + o * 50.0) / (total * 300.0)
+	if ratio > 1.0 and misses == 0:
 		return "EX"
 	elif ratio > 1.0:
 		return "SP"
@@ -276,12 +277,12 @@ func ranked() -> String:
 		return "S"
 	elif ratio >= 0.8:
 		return "A"
-	elif ratio == 0.69:
+	elif is_equal_approx(ratio, 0.69):
 		return "noice."
 	elif ratio >= 0.69:
 		return "B"
 	elif ratio >= 0.5:
-		return "c"
+		return "C"
 	return "krill issue"
 
 
