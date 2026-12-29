@@ -6,8 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://c3yyt6moyoyin" path="res://musik/rick astley rickroll/1_B01 Never Gonna Give You Up (Instrumental)_(Drums).ogg" id="4_ufg5j"]
 [ext_resource type="AudioStream" uid="uid://ckt0vc2ave51f" path="res://musik/rick astley rickroll/1_B01 Never Gonna Give You Up (Instrumental)_(Other).ogg" id="5_gdgao"]
 [ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://scenes/beat.tscn" id="5_rm5wj"]
-[ext_resource type="Texture2D" uid="uid://bvg3qmovfhjh0" path="res://assets/bg.png" id="6_gdgao"]
-[ext_resource type="Texture2D" uid="uid://cecnn2tedd0co" path="res://assets/bg2.png" id="7_3rnws"]
+[ext_resource type="PackedScene" uid="uid://cfulebt8rhrd" path="res://scenes/lbg.tscn" id="7_w6yi7"]
 [ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="8_mqydk"]
 [ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_ywy2p"]
 [ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_ocyyd"]
@@ -57,33 +56,7 @@ beat_prefab = ExtResource("5_rm5wj")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=292762088]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=205399625]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1037.0
-offset_bottom = -518.39996
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(5, 5)
-texture = ExtResource("6_gdgao")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=856384765]
-z_index = -1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 560.00006
-offset_right = -473.59998
-offset_bottom = -518.39996
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(5, 5)
-texture = ExtResource("7_3rnws")
-expand_mode = 1
-stretch_mode = 1
+[node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_w6yi7")]
 
 [node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
 anchors_preset = -1
