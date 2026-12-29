@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cfulebt8rhrd"]
 
 [ext_resource type="Texture2D" uid="uid://quspepexp8r2" path="res://assets/epng.png" id="1_dhbxx"]
+[ext_resource type="Script" uid="uid://c6p1jbyndjji5" path="res://lbg.gd" id="1_id6b2"]
 
-[node name="Lbg" type="CanvasLayer" unique_id=573003619]
+[node name="Lbg2" type="CanvasLayer" unique_id=573003619]
 layer = -1
+script = ExtResource("1_id6b2")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=84989607]
 anchors_preset = 15

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://scenes/beat.tscn" id="5_oe44i"]
 [ext_resource type="PackedScene" uid="uid://cfulebt8rhrd" path="res://scenes/lbg.tscn" id="7_dborf"]
 [ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="8_dgy2a"]
+[ext_resource type="Texture2D" uid="uid://tvsu0kvh2dhs" path="res://art/bg3.png" id="8_t7nau"]
 [ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_100x1"]
 [ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_7fysu"]
 [ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="11_sb528"]
@@ -69,6 +70,7 @@ text_direction = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_dborf")]
+sbg = ExtResource("8_t7nau")
 
 [node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
 

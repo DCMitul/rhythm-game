@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://ckt0vc2ave51f" path="res://musik/rick astley rickroll/1_B01 Never Gonna Give You Up (Instrumental)_(Other).ogg" id="5_gdgao"]
 [ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://scenes/beat.tscn" id="5_rm5wj"]
 [ext_resource type="PackedScene" uid="uid://cfulebt8rhrd" path="res://scenes/lbg.tscn" id="7_w6yi7"]
+[ext_resource type="Texture2D" uid="uid://chukxl3vqrn1w" path="res://art/bg4.png" id="8_dgwre"]
 [ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="8_mqydk"]
 [ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_ywy2p"]
 [ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_ocyyd"]
@@ -57,6 +58,7 @@ beat_prefab = ExtResource("5_rm5wj")
 layer = -1
 
 [node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_w6yi7")]
+sbg = ExtResource("8_dgwre")
 
 [node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
 anchors_preset = -1

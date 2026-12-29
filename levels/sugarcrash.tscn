@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://scenes/beat.tscn" id="5_56m6i"]
 [ext_resource type="PackedScene" uid="uid://cfulebt8rhrd" path="res://scenes/lbg.tscn" id="7_6fnpr"]
 [ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="8_iuql1"]
+[ext_resource type="Texture2D" uid="uid://b43awoa2tnyrt" path="res://art/bg2.jpg" id="8_pyyfv"]
 [ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_oeinj"]
 [ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_r8d7t"]
 [ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="11_hrl1m"]
@@ -57,6 +58,7 @@ beat_prefab = ExtResource("5_56m6i")
 layer = -1
 
 [node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_6fnpr")]
+sbg = ExtResource("8_pyyfv")
 
 [node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
 anchors_preset = -1

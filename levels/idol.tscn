@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://dbhppp3bpgrnt" path="res://musik/idol/7_4_Yoasobi - Idol_(Instrumental)_(Other).ogg" id="4_6g6b3"]
 [ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://scenes/beat.tscn" id="5_pc70q"]
 [ext_resource type="PackedScene" uid="uid://cfulebt8rhrd" path="res://scenes/lbg.tscn" id="7_6jm4c"]
+[ext_resource type="Texture2D" uid="uid://drb5yyr1bsvg1" path="res://art/bg1.jpg" id="8_euvpn"]
 [ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="8_fv2c1"]
 [ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_bio7i"]
 [ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_obqej"]
@@ -69,6 +70,7 @@ text_direction = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_6jm4c")]
+sbg = ExtResource("8_euvpn")
 
 [node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
 
