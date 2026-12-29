@@ -5,3 +5,4 @@ node_modules/
 *.flac
 *.wav
 *.mp3
+*.cfg
