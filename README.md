@@ -52,3 +52,21 @@ The Song Picker
 
 A Song in play!
 ![Playing](/assets/readmeassets/playing.png)
+
+
+
+# Known issues
+- A few of the buttons will not work cus we didn't do them yet :P
+- Sometimes the picker lags and takes a while to work. No idea why that is
+- It's still in development so expect minor bugs
+
+
+# Contributions
+### Readsack
+- The main game(connecting scenes and stuff) and assets
+
+### Aki
+- Multiplayer part(in development), also the main game, assets and the tracks.
+
+### dcm
+- The menu's (main menu, pause menu, picker, end screen)
