@@ -1,13 +1,7 @@
 # more hella unfinished shi
 extends Control
 
-const SONGS := {
-	"megalovania": "res://levels/megalovania.tscn",
-	"sugarcrash": "res://levels/sugarcrash.tscn",
-	"idol": "res://levels/idol.tscn",
-	"buzz": "res://levels/buzz.tscn",
-	"rickroll": "res://levels/rickroll.tscn",
-}
+const SONGS := preload("res://code/songs.gd") # <- hail yeah optimization maxxing
 
 @onready var status: Label = %Status
 @onready var code_label: Label = %Code
@@ -21,9 +15,9 @@ var retry := 0.0
 
 
 func _ready() -> void:
-	for k in SONGS:
-		song_pick.add_item(k)
-		song_keys.append(k)
+	for entry in Songs.LIST:
+		song_pick.add_item(entry["title"])
+		song_keys.append(entry["id"])
 
 	Net.joined_room.connect(_on_joined)
 	Net.lobby_updated.connect(_on_lobby)
@@ -104,7 +98,7 @@ func _on_error(msg: String) -> void:
 
 func _on_start(song: String, _delay: float) -> void:
 	## debug print("[lobby] start ", song, " in ", _delay)
-	var path = SONGS.get(song, "")
+	var path = Songs.find(song).get("scene", "")
 	if path == "":
 		err.text = "no level for song: " + song
 		return
