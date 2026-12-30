@@ -15,9 +15,9 @@ var retry := 0.0
 
 
 func _ready() -> void:
-	for k in SONGS:
-		song_pick.add_item(k)
-		song_keys.append(k)
+	for entry in Songs.LIST:
+		song_pick.add_item(entry["title"])
+		song_keys.append(entry["id"])
 
 	Net.joined_room.connect(_on_joined)
 	Net.lobby_updated.connect(_on_lobby)
@@ -98,7 +98,7 @@ func _on_error(msg: String) -> void:
 
 func _on_start(song: String, _delay: float) -> void:
 	## debug print("[lobby] start ", song, " in ", _delay)
-	var path = SONGS.get(song, "")
+	var path = Songs.find(song).get("scene", "")
 	if path == "":
 		err.text = "no level for song: " + song
 		return
