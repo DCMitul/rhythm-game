@@ -1,13 +1,7 @@
 # more hella unfinished shi
 extends Control
 
-const SONGS := {
-	"megalovania": "res://levels/megalovania.tscn",
-	"sugarcrash": "res://levels/sugarcrash.tscn",
-	"idol": "res://levels/idol.tscn",
-	"buzz": "res://levels/buzz.tscn",
-	"rickroll": "res://levels/rickroll.tscn",
-}
+const SONGS := preload("res://code/songs.gd") # <- hail yeah optimization maxxing
 
 @onready var status: Label = %Status
 @onready var code_label: Label = %Code
