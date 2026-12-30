@@ -20,3 +20,5 @@ func _ready() -> void:
 
 	countdown_finished.emit()
 	queue_free()
+
+# YEAH NO I QUIT WHAT THE HELL IM NOT ADDING A COUNTDOWN I'VE BEEN TRYING FOR AN HOUR AND A HALF NOW
