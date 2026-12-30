@@ -31,7 +31,7 @@ func _ready() -> void:
 func load_save() -> void:
 	if not FileAcess.file_exists(FILE):
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string(FILE)
+	var data = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 	if not data is Dictionary:
 		return
 	opts.merge(data.get("opts", {}), true)
