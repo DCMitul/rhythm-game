@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bdt8lx06ks41l"]
+
+[ext_resource type="PackedScene" uid="uid://y3svn7o2e06g" path="res://TitleScreenStuff/Static bg.tscn" id="1_gh6i3"]
+
+[node name="Control" type="Control" unique_id=1486950647]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="imagebg" parent="." unique_id=2086508373 instance=ExtResource("1_gh6i3")]
+layout_mode = 1
