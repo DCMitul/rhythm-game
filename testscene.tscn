@@ -16,6 +16,7 @@ custom_minimum_size = Vector2(1152, 160)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/ScrollContainer" unique_id=1392363091]

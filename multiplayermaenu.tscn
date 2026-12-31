@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdt8lx06ks41l"]
 
-[ext_resource type="PackedScene" uid="uid://y3svn7o2e06g" path="res://TitleScreenStuff/Static bg.tscn" id="1_gh6i3"]
+[ext_resource type="PackedScene" uid="uid://y3svn7o2e06g" path="res://misc that i dk yet/TitleScreenStuff/Static bg.tscn" id="1_gh6i3"]
 
 [node name="Control" type="Control" unique_id=1486950647]
 layout_mode = 3

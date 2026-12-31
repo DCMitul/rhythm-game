@@ -81,6 +81,7 @@ func unhover(btn: Button) -> void:
 
 func show_art(song: String) -> void:
 	if ART.has(song) and ResourceLoader.exists(ART[song]):
+		
 		art_bg.texture = load(ART[song])
 	else:
 		art_bg.texture = null
