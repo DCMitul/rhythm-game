@@ -2,12 +2,12 @@ extends Control
 
 @onready var title: Label = $Control/TextureRect/VBoxContainer/Label2
 @onready var label5: Label = $Control/TextureRect/VBoxContainer/Label5
-@onready var rank_label: Label = $Control/TextureRect/VBoxContainer/Rank
-@onready var stats_label: Label = $Control/TextureRect/VBoxContainer/Stats
-@onready var judges_label: Label = $Control/TextureRect/VBoxContainer/Judges
-@onready var timing_label: Label = $Control/TextureRect/VBoxContainer/Timing
-@onready var graph: Control = $Control/TextureRect/VBoxContainer/Graph
-@onready var badge_label: Label = $Control/TextureRect/VBoxContainer/Badge
+@onready var rank_label: Label = get_node_or_null("Control/TextureRect/VBoxContainer/Rank")
+@onready var stats_label: Label = get_node_or_null("Control/TextureRect/VBoxContainer/Stats")
+@onready var judges_label: Label = get_node_or_null("Control/TextureRect/VBoxContainer/Judges")
+@onready var timing_label: Label = get_node_or_null("Control/TextureRect/VBoxContainer/Timing")
+@onready var graph: Control = get_node_or_null("Control/TextureRect/VBoxContainer/Graph")
+@onready var badge_label: Label = get_node_or_null("Control/TextureRect/VBoxContainer/Badge")
 
 var hits := []
 var length := 1.0
@@ -17,7 +17,8 @@ var length := 1.0
 func _ready() -> void:
 	hide()
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	graph.draw.connect(draw_graph)
+	if graph:
+		graph.draw.connect(draw_graph)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -39,10 +40,9 @@ func show_win(score: int, opp_score: int = -1, stats: Dictionary = {}) -> void:
 func fill(s: Dictionary) -> void:
 	var j: Dictionary = s["judgements"]
 	title.text = "Skill Issue" if s["failed"] else "Track Finished!"
-	rank_label.text = s["rank"]
-	stats_label.text = "accuracy %.1f%%\nmax combo %d   misses %d" % [s["acc"] * 100.0, s["combo"], s["misses"]]
-	judges_label.text = "SICK! %d   baller %d\nnice %d   ok %d" % [j["SICK!"], j["baller"], j["nice"], j["ok"]]
-	timing_label.text = "early %d   late %d" % [s["early"], s["late"]]
+	put(rank_label, s["rank"])
+	put(stats_label, "accuracy %.1f%%\nmax combo %d   misses %d" % [s["acc"] * 100.0, s["combo"], s["misses"]])
+	put(judges_label, "SICK! %d   baller %d\nnice %d   ok %d" % [j["SICK!"], j["baller"], j["nice"], j["ok"]])
 
 	var badges := []
 	if s["full_combo"]:
@@ -51,17 +51,25 @@ func fill(s: Dictionary) -> void:
 		badges.append("NEW BEST!")
 	elif s["place"] > 0:
 		badges.append("#%d on your board" % (s["place"] + 1))
-	badge_label.text = "  ".join(badges)
+	put(badge_label, "  ".join(badges))
 
 	hits = s["hits"]
 	length = maxf(s["length"], 1.0)
+	var timing := "early %d   late %d" % [s["early"], s["late"]]
 	if hits.size() >= 10:
 		var sum := 0.0
 		for h in hits:
 			sum += h.y
-		timing_label.text += "   avg %+d ms" % roundi(sum / hits.size() * 1000.0)
-	graph.visible = not hits.is_empty()
-	graph.queue_redraw()
+		timing += "   avg %+d ms" % roundi(sum / hits.size() * 1000.0)
+	put(timing_label, timing)
+	if graph:
+		graph.visible = not hits.is_empty()
+		graph.queue_redraw()
+
+
+func put(label: Label, text: String) -> void:
+	if label:
+		label.text = text
 
 
 func draw_graph() -> void:
