@@ -7,9 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://scenes/beat.tscn" id="5_pc70q"]
 [ext_resource type="PackedScene" uid="uid://cfulebt8rhrd" path="res://scenes/lbg.tscn" id="7_6jm4c"]
 [ext_resource type="Texture2D" uid="uid://drb5yyr1bsvg1" path="res://art/bg1.jpg" id="8_euvpn"]
-[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="8_fv2c1"]
-[ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_bio7i"]
-[ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_obqej"]
 [ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="11_4idid"]
 [ext_resource type="AudioStream" uid="uid://delkta8kx8eya" path="res://musik/drums.ogg" id="12_1ehbd"]
 [ext_resource type="AudioStream" uid="uid://cmp0dgt0f7fgw" path="res://musik/melody.ogg" id="13_gy5yd"]
@@ -18,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://scenes/hit_notif_1.tscn" id="16_ax3pu"]
 [ext_resource type="PackedScene" uid="uid://bdso72lahubui" path="res://scenes/pausemenu.tscn" id="17_beeeg"]
 [ext_resource type="PackedScene" uid="uid://dsgeb7ebqneal" path="res://scenes/winmenu.tscn" id="17_euvpn"]
+[ext_resource type="PackedScene" uid="uid://ylxxblv2ma3v" path="res://beat_pads_1.tscn" id="pads1"]
+[ext_resource type="PackedScene" uid="uid://nfboidrretpi" path="res://beat_pads_2.tscn" id="pads2"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ycdy4"]
 stream_count = 3
@@ -29,7 +28,6 @@ stream_2/stream = ExtResource("4_6g6b3")
 stream_2/volume = 0.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
-font = ExtResource("8_fv2c1")
 font_size = 32
 font_color = Color(1, 0.5693333, 0.24000001, 1)
 outline_size = 10
@@ -72,51 +70,11 @@ metadata/_edit_use_anchors_ = true
 [node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_6jm4c")]
 sbg = ExtResource("8_euvpn")
 
-[node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
+[node name="Beat Pads 1" parent="." unique_id=170008135 instance=ExtResource("pads1")]
 
-[node name="left" type="Sprite2D" parent="Beat Pads 1" unique_id=1524278700]
-position = Vector2(136, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("9_bio7i")
+[node name="Beat Pads 2" parent="." unique_id=921411787 instance=ExtResource("pads2")]
 
-[node name="down" type="Sprite2D" parent="Beat Pads 1" unique_id=1800940342]
-position = Vector2(236, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("9_bio7i")
-
-[node name="up" type="Sprite2D" parent="Beat Pads 1" unique_id=1227398416]
-position = Vector2(336, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("9_bio7i")
-
-[node name="right" type="Sprite2D" parent="Beat Pads 1" unique_id=264354268]
-position = Vector2(436, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("9_bio7i")
-
-[node name="Beat Pads 2" type="Node2D" parent="." unique_id=921411787]
-
-[node name="left" type="Sprite2D" parent="Beat Pads 2" unique_id=1388644385]
-position = Vector2(736, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("10_obqej")
-
-[node name="down" type="Sprite2D" parent="Beat Pads 2" unique_id=1994417314]
-position = Vector2(836, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("10_obqej")
-
-[node name="up" type="Sprite2D" parent="Beat Pads 2" unique_id=1893052152]
-position = Vector2(936, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("10_obqej")
-
-[node name="right" type="Sprite2D" parent="Beat Pads 2" unique_id=675368989]
-position = Vector2(1036, 550)
-scale = Vector2(5, 5)
-texture = ExtResource("10_obqej")
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1959688500]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1959688500]
 stream = SubResource("AudioStreamSynchronized_0xm2m")
 
 [node name="NotifSpawner" type="Node2D" parent="." unique_id=877569681]
