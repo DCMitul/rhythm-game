@@ -18,7 +18,7 @@ config/icon="res://misc that i dk yet/icon.svg"
 [autoload]
 
 Net="*res://code/nwmgr.gd"
-NetworkManager="*uid://c1bw7vyt5ldmp"
+Settings="*uid://bt4y8vb32xn8o"
 
 [display]
 
