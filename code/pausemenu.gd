@@ -1,5 +1,7 @@
 extends Control
 
+const COUNTDOWN := preload("res://scenes/countdown.tscn")
+
 
 var counting := false
 
