@@ -3,8 +3,6 @@ extends Node2D
 # refactoring everything.
 # it starts here.
 
-### ABDFSAYAVDFABSF THIS WAS SUCH PAIN 
-
 const Songs := preload("res://code/songs.gd")
 const Recorder := preload("res://code/recorder.gd")
 const Practice := preload("res://code/practice.gd")

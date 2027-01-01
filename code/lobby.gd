@@ -1,7 +1,7 @@
 # more hella unfinished shi
 extends Control
 
-const SONGS := preload("res://code/songs.gd") # <- hail yeah optimization maxxing
+const Songs := preload("res://code/songs.gd") # <- hail yeah optimization maxxing
 
 @onready var status: Label = %Status
 @onready var code_label: Label = %Code
@@ -15,7 +15,7 @@ var retry := 0.0
 
 
 func _ready() -> void:
-	for entry in Songs.LIST:
+	for entry in Songs.list_all():
 		song_pick.add_item(entry["title"])
 		song_keys.append(entry["id"])
 
@@ -98,10 +98,12 @@ func _on_error(msg: String) -> void:
 
 func _on_start(song: String, _delay: float) -> void:
 	## debug print("[lobby] start ", song, " in ", _delay)
-	var path = Songs.find(song).get("scene", "")
+	var entry := Songs.find(song)
+	var path: String = entry.get("scene", "")
 	if path == "":
 		err.text = "no level for song: " + song
 		return
+	Songs.picked = entry
 	get_tree().change_scene_to_file(path)
 
 
