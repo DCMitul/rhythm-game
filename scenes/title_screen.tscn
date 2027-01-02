@@ -135,4 +135,6 @@ icon = null
 expand_icon = true
 
 [connection signal="pressed" from="PanelContainer2/VBoxContainer/PlayButton4" to="." method="playpressed"]
+[connection signal="pressed" from="PanelContainer2/VBoxContainer/PlayButton2" to="." method="settingspressed"]
+[connection signal="pressed" from="PanelContainer2/VBoxContainer/PlayButton3" to="." method="quitpressed"]
 [connection signal="pressed" from="PanelContainer2/VBoxContainer/online" to="PanelContainer2/VBoxContainer/online" method="opressed"]

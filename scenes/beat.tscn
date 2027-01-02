@@ -7,3 +7,6 @@
 scale = Vector2(5, 5)
 texture = ExtResource("1_pj6v0")
 script = ExtResource("2_h7gas")
+
+[node name="Tail" type="ColorRect" parent="." unique_id=2145369813]
+offset_right = 4.0
