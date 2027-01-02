@@ -6,19 +6,24 @@
 [ext_resource type="Texture2D" uid="uid://0s4t51wpqdu7" path="res://assets/hitmarkers/Shape 1 copy 3.png" id="4_cuh1g"]
 
 [node name="Beat Pads 1" type="Node2D" unique_id=98436397]
+texture_filter = 2
 
 [node name="left" type="Sprite2D" parent="." unique_id=1408654269]
 position = Vector2(136, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("1_ggef7")
 
 [node name="down" type="Sprite2D" parent="." unique_id=840629191]
 position = Vector2(236, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("2_6njb6")
 
 [node name="up" type="Sprite2D" parent="." unique_id=1761347784]
 position = Vector2(336, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("3_xwb8l")
 
 [node name="right" type="Sprite2D" parent="." unique_id=421711946]
 position = Vector2(436, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("4_cuh1g")

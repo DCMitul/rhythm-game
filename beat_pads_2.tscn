@@ -8,17 +8,25 @@
 [node name="Beat Pads 2" type="Node2D" unique_id=1836244688]
 
 [node name="left" type="Sprite2D" parent="." unique_id=1226364736]
+texture_filter = 2
 position = Vector2(736, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("1_t44nx")
 
 [node name="down" type="Sprite2D" parent="." unique_id=1915026906]
+texture_filter = 2
 position = Vector2(836, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("2_11bh4")
 
 [node name="up" type="Sprite2D" parent="." unique_id=359768778]
+texture_filter = 2
 position = Vector2(936, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("3_7pxw5")
 
 [node name="right" type="Sprite2D" parent="." unique_id=1172035540]
+texture_filter = 2
 position = Vector2(1036, 550)
+scale = Vector2(0.52, 0.52)
 texture = ExtResource("4_xmc8o")

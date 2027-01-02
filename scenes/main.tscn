@@ -93,46 +93,46 @@ vertical_alignment = 1
 text_direction = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
+[node name="Hitmarkers 1" type="Node2D" parent="." unique_id=170008135]
 
-[node name="left" type="Sprite2D" parent="Beat Pads 1" unique_id=1524278700]
+[node name="left" type="Sprite2D" parent="Hitmarkers 1" unique_id=1524278700]
 position = Vector2(136, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
-[node name="down" type="Sprite2D" parent="Beat Pads 1" unique_id=1800940342]
+[node name="down" type="Sprite2D" parent="Hitmarkers 1" unique_id=1800940342]
 position = Vector2(236, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
-[node name="up" type="Sprite2D" parent="Beat Pads 1" unique_id=1227398416]
+[node name="up" type="Sprite2D" parent="Hitmarkers 1" unique_id=1227398416]
 position = Vector2(336, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
-[node name="right" type="Sprite2D" parent="Beat Pads 1" unique_id=264354268]
+[node name="right" type="Sprite2D" parent="Hitmarkers 1" unique_id=264354268]
 position = Vector2(436, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
-[node name="Beat Pads 2" type="Node2D" parent="." unique_id=921411787]
+[node name="Hitmarkers 2" type="Node2D" parent="." unique_id=921411787]
 
-[node name="left" type="Sprite2D" parent="Beat Pads 2" unique_id=1388644385]
+[node name="left" type="Sprite2D" parent="Hitmarkers 2" unique_id=1388644385]
 position = Vector2(736, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
 
-[node name="down" type="Sprite2D" parent="Beat Pads 2" unique_id=1994417314]
+[node name="down" type="Sprite2D" parent="Hitmarkers 2" unique_id=1994417314]
 position = Vector2(836, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
 
-[node name="up" type="Sprite2D" parent="Beat Pads 2" unique_id=1893052152]
+[node name="up" type="Sprite2D" parent="Hitmarkers 2" unique_id=1893052152]
 position = Vector2(936, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
 
-[node name="right" type="Sprite2D" parent="Beat Pads 2" unique_id=675368989]
+[node name="right" type="Sprite2D" parent="Hitmarkers 2" unique_id=675368989]
 position = Vector2(1036, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
