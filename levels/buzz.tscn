@@ -70,9 +70,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Lbg" parent="CanvasLayer" unique_id=573003619 instance=ExtResource("7_dborf")]
 sbg = ExtResource("8_t7nau")
 
-[node name="Beat Pads 1" parent="." unique_id=170008135 instance=ExtResource("pads1")]
+[node name="Hitmarkers 1" parent="." unique_id=170008135 instance=ExtResource("pads1")]
 
-[node name="Beat Pads 2" parent="." unique_id=921411787 instance=ExtResource("pads2")]
+[node name="Hitmarkers 2" parent="." unique_id=921411787 instance=ExtResource("pads2")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1959688500]
 stream = SubResource("AudioStreamSynchronized_0xm2m")
